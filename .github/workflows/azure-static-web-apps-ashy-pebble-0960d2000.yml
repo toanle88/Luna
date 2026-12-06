@@ -36,6 +36,8 @@ jobs:
           app_build_command: npm run build:azure
           output_location: dist/azure
           ###### End of Repository/Build Configurations ######
+        env:
+          NODE_VERSION: 22.23.5
 
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'

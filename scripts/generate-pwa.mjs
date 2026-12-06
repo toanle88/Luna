@@ -1,7 +1,7 @@
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
-const root = path.resolve("dist/client");
+const root = path.resolve(process.argv[2] ?? "dist/client");
 async function collect(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   const all = await Promise.all(

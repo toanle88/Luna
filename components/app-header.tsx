@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { CalendarDays, History, Leaf, Settings2, Download } from "lucide-react";
 import type { LunaController } from "../lib/use-luna";
 import { Flower } from "./flower";
@@ -18,8 +17,8 @@ export function AppHeader({
 >) {
   return (
     <header className="header">
-      <Link
-        href="/"
+      <button
+        type="button"
         className="brand"
         aria-label={t.home}
         onClick={() => {
@@ -31,7 +30,7 @@ export function AppHeader({
         <span>
           luna<span className="brand-dot">.</span>
         </span>
-      </Link>
+      </button>
       <nav aria-label={t.navigation}>
         {[
           { name: "Overview", label: t.overview, Icon: Leaf },

@@ -11,8 +11,10 @@ pnpm test:e2e
 pnpm start
 ```
 
-`pnpm build` runs the Vinext production build, generates a content-derived precache list in
-`dist/client/sw.js`, and validates required assets, manifest/icons, and service-worker headers.
+`pnpm build` runs the Vinext production build for the Cloudflare Worker, generates a content-derived
+precache list in `dist/client/sw.js`, and validates required assets, manifest/icons, and
+service-worker headers. `pnpm build:azure` builds the same browser app as a static SPA for Azure
+Static Web Apps and writes a deployable `index.html` and assets to `dist/azure`.
 
 The Worker entry point is `dist/server/index.js`; public assets are in `dist/client`. `pnpm start`
 runs the built Worker locally using the emitted Wrangler configuration. Dependency caches and
@@ -20,14 +22,14 @@ generated outputs are not committed.
 
 ## Hosting
 
-The app needs a Cloudflare Workers-compatible runtime for this build configuration. Follow the
-target host's current deployment instructions for the Worker and asset outputs. HTTPS is required
-away from localhost for service-worker functionality.
+The Worker build needs a Cloudflare Workers-compatible runtime. The Azure Static Web Apps workflow
+uses the separate static SPA build. Both targets keep period data in browser storage. HTTPS is
+required away from localhost for service-worker functionality.
 
 `.openai/hosting.json` records the existing Sites project and its optional bindings. The original
-Sites publication remains managed separately. Pushing this repository, running CI, or publishing a
-GitHub release does not automatically update the hosted app. Do not reuse the original project
-identity when creating an unrelated deployment.
+Sites publication remains managed separately. The Azure workflow deploys the static SPA on pushes to
+`main` when its deployment token is configured. Do not reuse the original project identity when
+creating an unrelated deployment.
 
 No cycle-record database, connector binding, or application secret is required for the tracker.
 Unused starter integrations have been removed; the Sites hosting integration remains.

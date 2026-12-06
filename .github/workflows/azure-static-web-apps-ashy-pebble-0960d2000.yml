@@ -37,7 +37,7 @@ jobs:
           output_location: dist/azure
           ###### End of Repository/Build Configurations ######
         env:
-          NODE_VERSION: 22.23.5
+          NODE_VERSION: 22.23.2
 
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
